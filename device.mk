@@ -11,6 +11,11 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/emulated_storage.mk)
 # Installs gsi keys into ramdisk, to boot a GSI with verified boot.
 $(call inherit-product, $(SRC_TARGET_DIR)/product/gsi_keys.mk)
 
+# Configure launch_with_vendor_ramdisk.mk
+$(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota/launch_with_vendor_ramdisk.mk)
+
+LOCAL_PATH := device/Blackview/MEGA_1
+
 # VNDK
 PRODUCT_TARGET_VNDK_VERSION := 32
 
@@ -20,7 +25,6 @@ PRODUCT_SHIPPING_API_LEVEL := 32
 # Virtual_ab_ota
 ENABLE_VIRTUAL_AB := true
 #TARGET_ENFORCE_AB_OTA_PARTITION_LIST := true
-$(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota/launch_with_vendor_ramdisk.mk)
 
 # Boot control HAL
 PRODUCT_PACKAGES += \
