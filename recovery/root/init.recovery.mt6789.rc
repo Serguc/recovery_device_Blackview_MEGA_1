@@ -1,5 +1,3 @@
-import /tee.rc
-import /trustonic.rc
 import /mtk-plpath-utils.rc
 
 on boot
@@ -117,63 +115,6 @@ service vendor.vibrator-default /vendor/bin/hw/android.hardware.vibrator-service
     user root
     group root system
     seclabel u:r:recovery:s0
-
-service keymint-trustonic /vendor/bin/hw/android.hardware.security.keymint-service.trustonic
-    class early_hal
-    interface aidl android.hardware.security.keymint.IKeyMintDevice/default
-    interface aidl android.hardware.security.keymint.IRemotelyProvisionedComponent/default
-    interface aidl android.hardware.security.sharedsecret.ISharedSecret/default
-    interface aidl android.hardware.security.secureclock.ISecureClock/default
-    user system
-    group system drmrpc
-    disabled
-    oneshot
-    seclabel u:r:recovery:s0
-
-service gatekeeper-1-0 /vendor/bin/hw/android.hardware.gatekeeper@1.0-service
-    interface android.hardware.gatekeeper@1.0::IGatekeeper default
-    user root
-    group root
-    disabled
-    seclabel u:r:recovery:s0
-
-on property:ro.crypto.state=encrypted && property:ro.crypto.type=file
-    write /proc/bootprof "crypto: install_keyring (crypto.ready=1)"
-    install_keyring
-    setprop crypto.ready 1
-
-on property:crypto.ready=1
-    write /proc/bootprof "crypto: start keymint-trustonic"
-    start keymint-trustonic
-
-on property:vendor.sys.listener.registered=true
-    start mobicore
-    start gatekeeper-1-0
-    start keymint-trustonic
-
-on property:hwservicemanager.ready=true
-    start mobicore
-    start keymint-trustonic
-    start keymaster_attestation-1-1
-    start gatekeeper-1-0
-
-on property:ro.crypto.state=unsupported
-    stop mobicore
-    stop keymint-trustonic
-    stop keymaster_attestation-1-1
-    stop gatekeeper-1-0
-    
-on property:ro.crypto.state=unencrypted
-    stop mobicore
-    stop keymint-trustonic
-    stop keymaster_attestation-1-1
-    stop gatekeeper-1-0
-
-on property:twrp.all.users.decrypted=true
-    stop mobicore
-    stop keymint-trustonic
-    stop keymaster_attestation-1-1
-    stop gatekeeper-1-0
 
 on boot
     start boot-hal-1-2
