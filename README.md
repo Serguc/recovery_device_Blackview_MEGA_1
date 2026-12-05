@@ -41,7 +41,7 @@ Works:
 ## Building
 ```bash
 source build/envsetup.sh
-lunch twrp_MEGA_1-eng
+lunch twrp_MEGA_1-ap2a-eng
 mka vendorbootimage
 ```
 
