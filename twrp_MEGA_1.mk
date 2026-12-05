@@ -33,8 +33,12 @@ $(call inherit-product-if-exists, $(DEVICE_PATH)/fox_$(PRODUCT_RELEASE_NAME).mk)
 $(call inherit-product, vendor/twrp/config/common.mk)
 
 ## Device identifier. This must come after all inclusions
-PRODUCT_DEVICE := $(PRODUCT_RELEASE_NAME)
-PRODUCT_NAME := twrp_$(PRODUCT_RELEASE_NAME)
+PRODUCT_DEVICE := MEGA_3
+PRODUCT_NAME := twrp_MEGA_1
 PRODUCT_BRAND := Blackview
 PRODUCT_MODEL := MEGA 1
 PRODUCT_MANUFACTURER := Blackview
+
+Hide Reflash TWRP & FUSE passthrough
+PRODUCT_PROPERTY_OVERRIDES += \
+    ro.twrp.vendor_boot=true
