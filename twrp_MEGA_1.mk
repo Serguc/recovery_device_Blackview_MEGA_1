@@ -39,6 +39,6 @@ PRODUCT_BRAND := Blackview
 PRODUCT_MODEL := MEGA 1
 PRODUCT_MANUFACTURER := Blackview
 
-Hide Reflash TWRP & FUSE passthrough
+#Hide Reflash TWRP & FUSE passthrough
 PRODUCT_PROPERTY_OVERRIDES += \
     ro.twrp.vendor_boot=true
