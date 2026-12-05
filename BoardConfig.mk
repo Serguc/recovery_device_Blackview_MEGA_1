@@ -16,8 +16,6 @@
 
 DEVICE_PATH := device/Blackview/MEGA_1
 
-AB_OTA_UPDATER := true
-
 # For building with minimal manifest
 ALLOW_MISSING_DEPENDENCIES := true
 BUILD_BROKEN_MISSING_REQUIRED_MODULES := true
