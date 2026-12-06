@@ -63,7 +63,7 @@ if [ "$1" = "$FDEVICE" -o "$FOX_BUILD_DEVICE" = "$FDEVICE" ]; then
     #OTA
 	export FOX_AB_DEVICE=1
     export FOX_VIRTUAL_AB_DEVICE=1
-    export OF_SUPPORT_VBMETA_AVB2_PATCHING=1
+    #export OF_SUPPORT_VBMETA_AVB2_PATCHING=1
 
     #Flashlight
     export OF_FL_PATH1=/sys/class/leds/flashlight
